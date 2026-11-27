@@ -1,0 +1,48 @@
+name: Sync GitHub → Gitee (code + release)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['*']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '手动补同步的 tag'
+        required: false
+
+concurrency:
+  group: sync-gitee-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-code:
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push branch & tags to Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_OWNER: ${{ secrets.GITEE_OWNER }}
+          GITEE_REPO: ${{ secrets.GITEE_REPO }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          # Gitee 不吃 x-access-token，必须 用户名:token
+          git push --force "https://${GITEE_OWNER}:${GITEE_TOKEN}@gitee.com/${GITEE_OWNER}/${GITEE_REPO}.git" "HEAD:$(git rev-parse --abbrev-ref HEAD)"
+          git push --force "https://${GITEE_OWNER}:${GITEE_TOKEN}@gitee.com/${GITEE_OWNER}/${GITEE_REPO}.git" --tags
+
+  sync-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync Releases + assets to Gitee
+        uses: trustedinster/sync-release-gitee@v1.3
+        with:
+          gitee_owner: ${{ secrets.GITEE_OWNER }}
+          gitee_repo: ${{ secrets.GITEE_REPO }}
+          gitee_token: ${{ secrets.GITEE_TOKEN }}
