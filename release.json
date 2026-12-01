@@ -5,14 +5,14 @@
         "version": "1.0.0",
         "url": "https://raw.githubusercontent.com/jacker-25/ESP32_2.4g_ota/main/firmwares/py32f003/stable/py32_2_4g_A_1.0.0.bin",
         "slot": "A",
-        "checksum": "8d3109170bdf1d778adb42926910afbbb59b21729419939a3b520be769b48b55",
+        "checksum": "ef08e301ced8ebd7255b788b0f24e73f31735fbfed7a78e4506f6b7c4b2fa608",
         "description": "v1.0.0 Official Release Version - Domraem-2.4G Remote Receiver Firmware"
       },
       {
         "version": "1.0.0",
         "url": "https://raw.githubusercontent.com/jacker-25/ESP32_2.4g_ota/main/firmwares/py32f003/stable/py32_2_4g_B_1.0.0.bin",
         "slot": "B",
-        "checksum": "9007eb34b6fa32d6e05d2070ca3136bf1857e065045081084dbe7858f4ea0992",
+        "checksum": "2d7e71b65b64dfbe69e6881bd15ac6227f0a6aaeedeac187e3b0237781d105c2",
         "description": "v1.0.0 Official Release Version - Domraem-2.4G Remote Receiver Firmware"
       }
     ],
